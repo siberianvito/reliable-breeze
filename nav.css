@@ -70,3 +70,10 @@ html.a11y-motion .areabar-track{animation:none!important}
 @media(prefers-reduced-motion:reduce){.brands-track{animation:none}}
 html.a11y-motion .brands-track{animation:none!important}
 html.a11y-contrast .brands li{color:#000}
+
+/* brand banner: real logos */
+.brands li{padding:0 clamp(28px,3.6vw,58px);display:flex;align-items:center}
+.brands li img{height:38px;width:auto;max-width:none;display:block;object-fit:contain}
+.brands li img.b-rheem{height:50px}
+.brands li img.b-ruud,.brands li img.b-bryant{height:46px}
+@media(max-width:700px){.brands li img{height:30px}.brands li img.b-rheem{height:40px}.brands li img.b-ruud,.brands li img.b-bryant{height:36px}}
