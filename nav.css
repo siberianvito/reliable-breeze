@@ -55,3 +55,18 @@ html.a11y-motion .areabar-track{animation:none!important}
 /* official logo lockup */
 .brand img{height:40px!important;width:auto!important;max-width:none}
 @media(max-width:560px){.brand img{height:28px!important}}
+
+/* slow brand banner */
+.brands{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0 30px;overflow:hidden}
+.brands-label{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);margin-bottom:20px}
+.brands-mask{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.brands-track{display:flex;width:max-content;animation:areabar 95s linear infinite}
+.brands:hover .brands-track{animation-play-state:paused}
+.brands ul{display:flex;align-items:center;list-style:none;flex:none;margin:0;padding:0}
+.brands li{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(20px,2.1vw,30px);letter-spacing:-.01em;line-height:1;color:#7b8a99;white-space:nowrap;padding:0 clamp(26px,3.4vw,54px);transition:color .25s}
+.brands li:nth-child(3n+2){font-stretch:100%;font-style:italic;font-weight:700}
+.brands li:nth-child(3n){font-stretch:125%;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(16px,1.6vw,22px)}
+.brands li:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.brands-track{animation:none}}
+html.a11y-motion .brands-track{animation:none!important}
+html.a11y-contrast .brands li{color:#000}
