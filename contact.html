@@ -270,10 +270,17 @@ footer a:hover{color:var(--blue)}
     if(k){var o=f.need.querySelector('option[data-key="'+k.replace(/[^a-z]/g,'')+'"]'); if(o) f.need.value=o.value;}
     if(pr) f.property.value=(pr==='home'?'Residential':'Commercial');
   }catch(e){}
+  // Google Ads conversion: "Book appointment". Counted once per visit, when a valid request is sent.
+  var tracked=false;
+  function trackQuote(){
+    if(tracked) return; tracked=true;
+    try{ gtag('event', 'conversion', {'send_to': 'AW-18567841776/NLghCIbv9b4dEPCP65VF'}); }catch(err){}
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value.trim())){note.className='note err';note.textContent='Please add your name and a valid email so we can reply.';(f.name.value.trim()?f.email:f.name).focus();return}
     var body=['Name: '+f.name.value,'Phone: '+f.phone.value,'Email: '+f.email.value,'Property: '+f.property.value,'Service: '+f.need.value,'',f.message.value].join('\n');
+    trackQuote();
     location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Quote request: '+f.need.value)+'&body='+encodeURIComponent(body);
     note.className='note';note.textContent='Your email app should now be open with the request ready to send. If it did not open, call (786) 983-3222.';
   });
