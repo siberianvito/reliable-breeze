@@ -159,13 +159,24 @@ footer a:first-of-type{margin-left:0}
 footer a:hover{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+/* CRM form card */
+.crm{border:1px solid var(--ink);background:#fff;box-shadow:0 24px 60px rgba(6,26,48,.08)}
+.crm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:var(--ink);color:#fff;border-bottom:3px solid var(--blue)}
+.crm-head b{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em}
+.crm-head .mono{color:#9fb3c6}
+.crm-body{position:relative;padding:clamp(8px,1.6vw,20px);min-height:520px}
+.crm-body iframe{display:block;width:100%;min-height:520px;border:0;background:#fff}
+.crm-load{position:absolute;left:0;right:0;top:48px;text-align:center;pointer-events:none}
+.crm-foot{margin:0;padding:16px 20px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--ink-3)}
+.crm-foot a{color:var(--blue);text-decoration:underline}
+@media(max-width:560px){.crm-head .mono{display:none}}
 /* contact: text left, form right */
 .contact-main{border-bottom:0}
 .contact-main .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start;padding-bottom:clamp(60px,8vw,120px)}
 .contact-main h1{font-size:clamp(38px,5vw,76px);margin:22px 0 24px}
 .contact-main .c-left>p{margin-bottom:34px}
 .contact-main .ticket{position:static;max-width:520px}
-.contact-main .c-right{position:sticky;top:96px}
+.contact-main .c-right{position:static}
 .contact-main .simple{box-shadow:0 24px 60px rgba(6,26,48,.08)}
 @media(max-width:860px){.contact-main .wrap{grid-template-columns:1fr}.contact-main .c-right{position:static;order:2}}
 </style>
@@ -208,28 +219,14 @@ footer a:hover{color:var(--blue)}
     </aside>
     </div>
     <div class="c-right">
-      <form id="quote" class="simple" novalidate>
-      <div><label class="l" for="q-name">Name</label><input type="text" id="q-name" name="name" autocomplete="name" required></div>
-      <div><label class="l" for="q-phone">Phone</label><input type="tel" id="q-phone" name="phone" autocomplete="tel"></div>
-      <div class="full"><label class="l" for="q-email">Email</label><input type="email" id="q-email" name="email" autocomplete="email" required></div>
-      <div><label class="l" for="q-prop">Property</label>
-        <select id="q-prop" name="property"><option>Commercial</option><option>Residential</option></select></div>
-      <div><label class="l" for="q-need">Service</label>
-        <select id="q-need" name="need">
-          <option data-key="install">New AC installation (20% off)</option>
-          <option data-key="project">New construction / large project</option>
-          <option data-key="replace">Replacement / upgrade</option>
-          <option data-key="repair">AC repair</option>
-          <option data-key="maintenance">Maintenance plan</option>
-          <option data-key="refrigeration">Commercial refrigeration</option>
-          <option data-key="other">Something else</option>
-        </select></div>
-      <div class="full"><label class="l" for="q-msg">Message</label><textarea id="q-msg" name="message" placeholder="How can we help?"></textarea></div>
-      <div class="full send">
-        <button class="btn" type="submit">Send request <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
-        <p class="note" id="note" role="status">Opens your email app with the request filled in. By sending, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+      <div class="crm" id="quote">
+        <div class="crm-head"><b>REQUEST A QUOTE</b><span class="mono"><i class="live" style="margin-right:8px"></i>Reply in 1 business day</span></div>
+        <div class="crm-body">
+          <p class="crm-load mono" id="crm-load">Loading the form&hellip;</p>
+          <iframe src="https://api.leadconnectorhq.com/widget/form/XGHI9jMzZu0GOpNxAFjJ" id="inline-XGHI9jMzZu0GOpNxAFjJ" title="Request a quote form" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Form 0" data-height="520" data-layout-iframe-id="inline-XGHI9jMzZu0GOpNxAFjJ" data-form-id="XGHI9jMzZu0GOpNxAFjJ"></iframe>
+        </div>
+        <p class="crm-foot" id="note" role="status">Prefer to talk? Call <a href="tel:+17869833222">(786) 983-3222</a>, answered 24/7. By sending, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
       </div>
-    </form>
     </div>
   </div>
 </section>
@@ -262,30 +259,23 @@ footer a:hover{color:var(--blue)}
 
 <script>
 (function(){
-  var EMAIL='info@reliablebreeze.com';
-  var f=document.getElementById('quote'), note=document.getElementById('note');
-  // preselect from links like contact.html?need=install&property=home
-  try{
-    var q=new URLSearchParams(location.search), k=q.get('need'), pr=q.get('property');
-    if(k){var o=f.need.querySelector('option[data-key="'+k.replace(/[^a-z]/g,'')+'"]'); if(o) f.need.value=o.value;}
-    if(pr) f.property.value=(pr==='home'?'Residential':'Commercial');
-  }catch(e){}
-  // Google Ads conversion: "Book appointment". Counted once per visit, when a valid request is sent.
+  var frame=document.getElementById('inline-XGHI9jMzZu0GOpNxAFjJ'), load=document.getElementById('crm-load');
+  frame.addEventListener('load',function(){ if(load) load.style.display='none'; });
+  // Google Ads conversion: "Book appointment". Counted once per visit, when the CRM form reports a completed submission.
   var tracked=false;
   function trackQuote(){
     if(tracked) return; tracked=true;
     try{ gtag('event', 'conversion', {'send_to': 'AW-18567841776/NLghCIbv9b4dEPCP65VF'}); }catch(err){}
   }
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value.trim())){note.className='note err';note.textContent='Please add your name and a valid email so we can reply.';(f.name.value.trim()?f.email:f.name).focus();return}
-    var body=['Name: '+f.name.value,'Phone: '+f.phone.value,'Email: '+f.email.value,'Property: '+f.property.value,'Service: '+f.need.value,'',f.message.value].join('\n');
-    trackQuote();
-    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Quote request: '+f.need.value)+'&body='+encodeURIComponent(body);
-    note.className='note';note.textContent='Your email app should now be open with the request ready to send. If it did not open, call (786) 983-3222.';
+  addEventListener('message',function(e){
+    if(!/^https:\/\/([a-z0-9-]+\.)*leadconnectorhq\.com$/.test(e.origin)) return;
+    if(e.source!==frame.contentWindow) return;
+    var d=e.data;
+    if(Array.isArray(d) && d[0]==='set-sticky-contacts') trackQuote();
   });
 })();
 </script>
+<script src="https://link.msgsndr.com/js/form_embed.js" async></script>
 <script src="a11y.js"></script>
 </body>
 </html>
