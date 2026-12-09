@@ -363,24 +363,22 @@ footer{padding:64px 0 34px;border-top:1px solid var(--line)}
   .tower-frame img,.capcard img{transition:none}
 }
 
-/* why choose us: video + form */
-.why{padding:clamp(56px,7vw,104px) 0;background:var(--wash);border-bottom:1px solid var(--line)}
-.why-grid{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr) minmax(360px,460px);grid-template-areas:"head head form" "video list form";gap:clamp(24px,2.6vw,40px) clamp(28px,3.4vw,56px);align-items:start}
-.why-head{grid-area:head}.why-video{grid-area:video}.why-list{grid-area:list;align-self:center}.why-grid .crm{grid-area:form}
-.why-video{position:relative;aspect-ratio:9/16;background:var(--ink);border:1px solid var(--ink);box-shadow:0 24px 60px rgba(6,26,48,.16);overflow:hidden}
-.why-video video{display:block;width:100%;height:100%;object-fit:cover;background:var(--ink)}
-.why-copy h2{font-size:clamp(30px,3.3vw,50px);margin:18px 0 18px}
-.why-copy .gbadge{margin-bottom:0}
-.why-copy .lede{margin-bottom:26px}
-.gbadge{display:inline-flex;align-items:center;gap:14px;padding:12px 18px 12px 14px;background:#fff;border:1px solid var(--line);margin-bottom:28px}
+/* video + quote form, two even cards */
+.why{padding:clamp(48px,6vw,88px) 0;background:var(--wash);border-bottom:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:minmax(0,460px) minmax(0,520px);justify-content:center;align-items:stretch;gap:clamp(20px,3vw,40px)}
+.why-grid>.crm{display:flex;flex-direction:column;min-width:0}
+.why-video{position:relative;flex:1 1 auto;min-height:520px;background:var(--ink);overflow:hidden}
+.why-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--ink)}
+.crm-head a{color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.1em;white-space:nowrap}
+.crm-head a:hover{color:#9fd0ff}
+.crm-head .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:1px}
+.why-grid .crm-body{flex:1 1 auto}
+.why-grid .crm-foot{min-height:74px;display:flex;align-items:center}
+.gbadge{display:flex;align-items:center;gap:14px}
 .gbadge svg.g{width:30px;height:30px;flex:none}
 .gbadge .stars{display:flex;gap:2px}
 .gbadge .stars svg{width:17px;height:17px;fill:#fbbc04}
-.gbadge b{display:block;font-family:var(--display);font-stretch:112%;font-weight:700;font-size:14px;letter-spacing:-.005em;color:var(--ink);margin-top:3px;line-height:1.1}
-.why-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.why-list li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink-2)}
-.why-list li b{color:var(--ink);font-weight:600}
-.why-list li::before{content:"";width:7px;height:7px;background:var(--blue);transform:rotate(45deg) translateY(-2px);flex:none}
+.gbadge b{display:block;font-family:var(--display);font-stretch:112%;font-weight:700;font-size:14px;color:var(--ink);margin-top:3px;line-height:1.1}
 .crm{border:1px solid var(--ink);background:#fff;box-shadow:0 24px 60px rgba(6,26,48,.08)}
 .crm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:var(--ink);color:#fff;border-bottom:3px solid var(--blue)}
 .crm-head b{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em}
@@ -390,8 +388,8 @@ footer{padding:64px 0 34px;border-top:1px solid var(--line)}
 .crm-load{position:absolute;left:0;right:0;top:48px;text-align:center;pointer-events:none}
 .crm-foot{margin:0;padding:14px 20px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--ink-3)}
 .crm-foot a{color:var(--blue);text-decoration:underline}
-@media(max-width:1180px){.why-grid{grid-template-columns:minmax(220px,300px) minmax(0,1fr);grid-template-areas:"head head" "video list" "form form"}.why-grid .crm{max-width:640px;width:100%;margin:0 auto}}
-@media(max-width:700px){.why-grid{grid-template-columns:1fr;grid-template-areas:"head" "video" "list" "form"}.why-video{max-width:340px;width:100%;margin:0 auto}.crm-head .mono{display:none}}
+@media(max-width:820px){.why-grid{grid-template-columns:minmax(0,460px)}.why-video{flex:none;min-height:0;aspect-ratio:9/16}}
+@media(max-width:560px){.crm-head .mono{display:none}}
 </style>
 <link rel="stylesheet" href="nav.css?v=6">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HVACBusiness", "@id": "https://reliablebreeze.com/#business", "name": "Reliable Breeze Air Conditioning & Refrigeration", "url": "https://reliablebreeze.com/", "telephone": "+1-786-983-3222", "email": "info@reliablebreeze.com", "image": "https://reliablebreeze.com/assets/logo-full.png", "address": {"@type": "PostalAddress", "streetAddress": "2501 Dykes Road, Suite 300 D", "addressLocality": "Miramar", "addressRegion": "FL", "postalCode": "33027", "addressCountry": "US"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00"}], "areaServed": [{"@type": "City", "name": "Miami, FL"}, {"@type": "City", "name": "Miami Beach, FL"}, {"@type": "City", "name": "Coral Gables, FL"}, {"@type": "City", "name": "Doral, FL"}, {"@type": "City", "name": "Hialeah, FL"}, {"@type": "City", "name": "Kendall, FL"}, {"@type": "City", "name": "Aventura, FL"}, {"@type": "City", "name": "North Miami, FL"}, {"@type": "City", "name": "Fort Lauderdale, FL"}, {"@type": "City", "name": "Miramar, FL"}, {"@type": "City", "name": "Pembroke Pines, FL"}, {"@type": "City", "name": "Hollywood, FL"}, {"@type": "City", "name": "Davie, FL"}, {"@type": "City", "name": "Weston, FL"}, {"@type": "City", "name": "Plantation, FL"}, {"@type": "City", "name": "Pompano Beach, FL"}]}]}</script>
@@ -488,39 +486,31 @@ footer{padding:64px 0 34px;border-top:1px solid var(--line)}
   <div class="brands-mask"><div class="brands-track"><ul><li><img class="b-daikin" src="assets/brands/daikin.png" alt="Daikin" width="960" height="207" loading="lazy"></li><li><img class="b-ruud" src="assets/brands/ruud.png" alt="Ruud" width="240" height="130" loading="lazy"></li><li><img class="b-bryant" src="assets/brands/bryant.svg" alt="Bryant" width="128" height="78" loading="lazy"></li><li><img class="b-amana" src="assets/brands/amana.png" alt="Amana" width="960" height="217" loading="lazy"></li><li><img class="b-goodman" src="assets/brands/goodman.png" alt="Goodman" width="330" height="117" loading="lazy"></li><li><img class="b-carrier" src="assets/brands/carrier.png" alt="Carrier" width="330" height="134" loading="lazy"></li><li><img class="b-rheem" src="assets/brands/rheem.png" alt="Rheem" width="960" height="960" loading="lazy"></li><li><img class="b-daikin" src="assets/brands/daikin.png" alt="" width="960" height="207" loading="lazy"></li><li><img class="b-ruud" src="assets/brands/ruud.png" alt="" width="240" height="130" loading="lazy"></li><li><img class="b-bryant" src="assets/brands/bryant.svg" alt="" width="128" height="78" loading="lazy"></li><li><img class="b-amana" src="assets/brands/amana.png" alt="" width="960" height="217" loading="lazy"></li><li><img class="b-goodman" src="assets/brands/goodman.png" alt="" width="330" height="117" loading="lazy"></li><li><img class="b-carrier" src="assets/brands/carrier.png" alt="" width="330" height="134" loading="lazy"></li><li><img class="b-rheem" src="assets/brands/rheem.png" alt="" width="960" height="960" loading="lazy"></li></ul><ul aria-hidden="true"><li><img class="b-daikin" src="assets/brands/daikin.png" alt="" width="960" height="207" loading="lazy"></li><li><img class="b-ruud" src="assets/brands/ruud.png" alt="" width="240" height="130" loading="lazy"></li><li><img class="b-bryant" src="assets/brands/bryant.svg" alt="" width="128" height="78" loading="lazy"></li><li><img class="b-amana" src="assets/brands/amana.png" alt="" width="960" height="217" loading="lazy"></li><li><img class="b-goodman" src="assets/brands/goodman.png" alt="" width="330" height="117" loading="lazy"></li><li><img class="b-carrier" src="assets/brands/carrier.png" alt="" width="330" height="134" loading="lazy"></li><li><img class="b-rheem" src="assets/brands/rheem.png" alt="" width="960" height="960" loading="lazy"></li><li><img class="b-daikin" src="assets/brands/daikin.png" alt="" width="960" height="207" loading="lazy"></li><li><img class="b-ruud" src="assets/brands/ruud.png" alt="" width="240" height="130" loading="lazy"></li><li><img class="b-bryant" src="assets/brands/bryant.svg" alt="" width="128" height="78" loading="lazy"></li><li><img class="b-amana" src="assets/brands/amana.png" alt="" width="960" height="217" loading="lazy"></li><li><img class="b-goodman" src="assets/brands/goodman.png" alt="" width="330" height="117" loading="lazy"></li><li><img class="b-carrier" src="assets/brands/carrier.png" alt="" width="330" height="134" loading="lazy"></li><li><img class="b-rheem" src="assets/brands/rheem.png" alt="" width="960" height="960" loading="lazy"></li></ul></div></div>
 </section>
 
-<!-- ================= WHY CHOOSE US: video + quote form ================= -->
-<section class="why" id="why" aria-labelledby="why-h">
+<!-- ================= VIDEO + QUOTE FORM ================= -->
+<section class="why" id="why" aria-label="Meet Reliable Breeze and request a quote">
   <div class="wrap why-grid">
-    <div class="why-copy why-head">
-      <span class="tag">Why choose us</span>
-      <h2 id="why-h">Family-owned. Thirty years in.</h2>
-      <p class="lede">Meet Felipe, one of the partners at Reliable Breeze. One team for your home, your building and your refrigeration.</p>
-      <div class="gbadge" role="img" aria-label="5-star rated on Google">
+    <div class="crm">
+      <div class="crm-head"><b><i class="dot"></i>24/7 EMERGENCY SERVICE</b><a href="tel:+17869833222">(786) 983-3222</a></div>
+      <div class="why-video">
+        <video controls playsinline preload="none" poster="assets/felipe-poster.jpg" aria-label="Felipe, partner at Reliable Breeze, introduces the company">
+          <source src="assets/felipe.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="crm-foot"><div class="gbadge" role="img" aria-label="5-star rated on Google">
         <svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.400 13.600 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.500 24.500c0-1.600-.100-3.100-.400-4.500H24v9h12.700c-.600 3-2.300 5.500-4.800 7.200l7.700 6c4.500-4.200 6.900-10.300 6.900-17.700z"/><path fill="#FBBC05" d="M10.500 28.700c-.500-1.500-.800-3.100-.800-4.700s.300-3.200.800-4.700l-7.900-6.100C.900 16.500 0 20.100 0 24s.900 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>
         <span>
           <span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.400 5.900.800-4.300 4.100 1.100 5.900L10 14.900l-5.300 2.800 1.100-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.400 5.900.800-4.300 4.100 1.100 5.900L10 14.900l-5.300 2.800 1.100-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.400 5.900.800-4.300 4.100 1.100 5.900L10 14.900l-5.300 2.800 1.100-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.400 5.900.800-4.300 4.100 1.100 5.900L10 14.900l-5.300 2.800 1.100-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.400 5.900.800-4.300 4.100 1.100 5.900L10 14.900l-5.300 2.800 1.100-5.900L1.500 7.700l5.900-.8z"/></svg></span>
           <b>5-star rated on Google</b>
         </span>
-      </div>
+      </div></div>
     </div>
-    <div class="why-video">
-      <video controls playsinline preload="none" poster="assets/felipe-poster.jpg" aria-label="Felipe, partner at Reliable Breeze, introduces the company">
-        <source src="assets/felipe.mp4" type="video/mp4">
-      </video>
-    </div>
-    <ul class="why-list">
-        <li><span><b>Family-owned and operated</b> for 30 years</span></li>
-        <li><span><b>Residential, commercial</b> and refrigeration</span></li>
-        <li><span><b>Financing options</b> for all families</span></li>
-        <li><span><b>24/7 emergency service</b> at (786) 983-3222</span></li>
-    </ul>
     <div class="crm" id="quote">
       <div class="crm-head"><b>REQUEST A QUOTE</b><span class="mono">Reply in 1 business day</span></div>
       <div class="crm-body">
         <p class="crm-load mono" id="crm-load">Loading the form&hellip;</p>
-        <iframe src="https://api.leadconnectorhq.com/widget/form/XGHI9jMzZu0GOpNxAFjJ" id="inline-XGHI9jMzZu0GOpNxAFjJ" title="Request a quote form" loading="lazy" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Form 0" data-height="520" data-layout-iframe-id="inline-XGHI9jMzZu0GOpNxAFjJ" data-form-id="XGHI9jMzZu0GOpNxAFjJ"></iframe>
+        <iframe src="https://api.leadconnectorhq.com/widget/form/XGHI9jMzZu0GOpNxAFjJ" id="inline-XGHI9jMzZu0GOpNxAFjJ" title="Request a quote form" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Form 0" data-height="520" data-layout-iframe-id="inline-XGHI9jMzZu0GOpNxAFjJ" data-form-id="XGHI9jMzZu0GOpNxAFjJ"></iframe>
       </div>
-      <p class="crm-foot">Prefer to talk? Call <a href="tel:+17869833222">(786) 983-3222</a>, answered 24/7. By sending, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+      <p class="crm-foot"><span>Prefer to talk? Call <a href="tel:+17869833222">(786) 983-3222</a>, answered 24/7. By sending, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</span></p>
     </div>
   </div>
 </section>
