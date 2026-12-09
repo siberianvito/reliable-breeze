@@ -507,7 +507,7 @@ footer{padding:64px 0 34px;border-top:1px solid var(--line)}
     <div class="crm" id="quote">
       <div class="crm-head"><b>REQUEST A QUOTE</b><span class="mono">Reply in 1 business day</span></div>
       <div class="crm-body">
-        <p class="crm-load mono" id="crm-load">Loading the form&hellip;</p>
+        <p class="crm-load mono">Loading the form&hellip;</p>
         <iframe src="https://api.leadconnectorhq.com/widget/form/XGHI9jMzZu0GOpNxAFjJ" id="inline-XGHI9jMzZu0GOpNxAFjJ" title="Request a quote form" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Form 0" data-height="520" data-layout-iframe-id="inline-XGHI9jMzZu0GOpNxAFjJ" data-form-id="XGHI9jMzZu0GOpNxAFjJ"></iframe>
       </div>
       <p class="crm-foot"><span>Prefer to talk? Call <a href="tel:+17869833222">(786) 983-3222</a>, answered 24/7. By sending, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</span></p>
@@ -745,20 +745,14 @@ footer{padding:64px 0 34px;border-top:1px solid var(--line)}
         <div><span class="mono">License</span><span>Florida license CAC057175</span></div>
       </div>
     </div>
-    <form id="bidForm" class="rv" novalidate>
-      <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-      <div><label for="f-co">Company (optional)</label><input id="f-co" name="company" autocomplete="organization"></div>
-      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-      <div><label for="f-prop">Property</label>
-        <select id="f-prop" name="property"><option>Commercial</option><option>Residential</option></select></div>
-      <div><label for="f-type">What do you need?</label>
-        <select id="f-type" name="type"><option>New AC unit installation (20% off)</option><option>New construction / large project</option><option>System replacement / upgrade</option><option>AC repair</option><option>Maintenance plan</option><option>Commercial refrigeration</option><option>Something else</option></select></div>
-      <div class="full"><label for="f-msg">Details</label><textarea id="f-msg" name="message" placeholder="Tell us about the building or home, the location and your timing"></textarea></div>
-      <div class="full"><button class="btn" type="submit">Request a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button></div>
-      <p class="form-note full" id="formNote" role="status">Opens your email app with the details filled in.</p>
-      <p class="form-note full">By submitting, you agree to our <a href="terms.html" style="text-decoration:underline">Terms</a> and <a href="privacy.html" style="text-decoration:underline">Privacy Policy</a>.</p>
-    </form>
+    <div class="crm rv" id="quote-bottom">
+      <div class="crm-head"><b>REQUEST A QUOTE</b><span class="mono">Reply in 1 business day</span></div>
+      <div class="crm-body">
+        <p class="crm-load mono">Loading the form&hellip;</p>
+        <iframe src="https://api.leadconnectorhq.com/widget/form/XGHI9jMzZu0GOpNxAFjJ" id="inline-XGHI9jMzZu0GOpNxAFjJ-b" title="Request a quote form" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Form 0" data-height="520" data-layout-iframe-id="inline-XGHI9jMzZu0GOpNxAFjJ-b" data-form-id="XGHI9jMzZu0GOpNxAFjJ"></iframe>
+      </div>
+      <p class="crm-foot">Prefer to talk? Call <a href="tel:+17869833222">(786) 983-3222</a>, answered 24/7. By sending, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
   </div>
 </section>
 <!-- ================= MAP ================= -->
@@ -924,24 +918,14 @@ footer{padding:64px 0 34px;border-top:1px solid var(--line)}
   })},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
   $$('.rv').forEach(function(el){io.observe(el)});
 
-  $$('[data-type]').forEach(function(a){a.addEventListener('click',function(){var sel=$('#f-type');[].forEach.call(sel.options,function(o){if(o.text===a.dataset.type) sel.value=o.value})})});
-
-  // bid form -> email draft
-  $('#bidForm').addEventListener('submit',function(e){
-    e.preventDefault(); var f=e.target, note=$('#formNote');
-    if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){ note.textContent='Please add your name and a valid email so we can reply.'; note.style.color='var(--red)'; (f.name.value.trim()?f.email:f.name).focus(); return; }
-    var body=['Name: '+f.name.value,'Company: '+f.company.value,'Email: '+f.email.value,'Phone: '+f.phone.value,'Property: '+f.property.value,'Service: '+f.type.value,'',f.message.value].join('\n');
-    location.href='mailto:'+BID_EMAIL+'?subject='+encodeURIComponent('Quote request: '+f.type.value)+'&body='+encodeURIComponent(body);
-    note.style.color=''; note.textContent='Your email app should now be open with the request ready to send.';
-  });
 })();
 </script>
 <script>
 (function(){
-  var frame=document.getElementById('inline-XGHI9jMzZu0GOpNxAFjJ'), load=document.getElementById('crm-load');
-  if(!frame) return;
-  frame.addEventListener('load',function(){ if(load) load.style.display='none'; });
-  // Google Ads conversion: counted once per visit, when the CRM form reports a completed submission.
+  var frames=[].slice.call(document.querySelectorAll('.crm iframe'));
+  if(!frames.length) return;
+  frames.forEach(function(fr){ fr.addEventListener('load',function(){ var c=fr.closest('.crm'), l=c&&c.querySelector('.crm-load'); if(l) l.style.display='none'; }); });
+  // Google Ads conversion: counted once per visit, when a CRM form reports a completed submission.
   var tracked=false;
   function trackQuote(){
     if(tracked) return; tracked=true;
@@ -949,7 +933,7 @@ footer{padding:64px 0 34px;border-top:1px solid var(--line)}
   }
   addEventListener('message',function(e){
     if(!/^https:\/\/([a-z0-9-]+\.)*leadconnectorhq\.com$/.test(e.origin)) return;
-    if(e.source!==frame.contentWindow) return;
+    if(!frames.some(function(fr){return e.source===fr.contentWindow})) return;
     var d=e.data;
     if(Array.isArray(d) && d[0]==='set-sticky-contacts') trackQuote();
   });
